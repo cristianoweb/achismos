@@ -18,13 +18,27 @@ async function render() {
  try{
  const response=await fetch('data.json?v=20261126b');
  if(!response.ok)throw new Error('Dados indisponíveis');
- const items=await response.json();const translated=items.find(x=>x.id==='41ea564250ce81a490becc1955708146'||x.slug==='google-s-latest-search-page-redesign-drops-the-search-button-adds-ai-sidebar-55708146');if(translated){translated.title='Google redesenha a busca, remove o botão de pesquisa e adiciona barra lateral de IA';translated.paragraphs=['O Google está redesenhando a página inicial da Busca no computador para dar mais destaque à inteligência artificial. A mudança remove o botão “Google Search”, mantém “Estou com sorte” e acrescenta atalhos para criar imagens, analisar arquivos e fazer brainstorming com o Gemini. Para quem está conectado à conta, uma barra lateral expansível passa a reunir conversas recentes do Modo IA na página inicial e nos resultados. Segundo Ryan Whitwam, da Ars Technica, o novo visual reduz o destaque da busca tradicional e amplia o espaço dedicado aos recursos de IA.'];}const params=new URLSearchParams(location.search);
+ const items=await response.json();
+ const gryffindor = {"id":"427a564250ce81b09ca9d61c034eb768","slug":"projeto-grifinoria-como-a-meta-planejou-atrair-adolescentes-para-o-instagram-034eb768","title":"Projeto Grifinória: como a Meta planejou atrair adolescentes para o Instagram","category":"Notícia","date":"2026-11-18","tags":["Meta","Instagram","Adolescência","Youtube"],"source":"https://www.opb.org/article/2026/11/18/how-meta-used-schools-to-boost-teen-instagram-use/","image":"https://i.ytimg.com/vi/oHl2ptoOW3U/hqdefault.jpg","video":"https://www.youtube.com/watch?v=oHl2ptoOW3U","paragraphs":["Leon e Nilce repercutem a reportagem de Katie McQue (NPR), republicada pela OPB, sobre os planos da Meta para atrair adolescentes ao Instagram por meio de comunidades escolares nos EUA.","Documentos internos obtidos em um processo judicial descrevem o objetivo de aumentar a adesão de adolescentes ao Instagram. Publicamente, a Meta apresentou o programa como uma forma de facilitar denúncias de bullying e melhorar a comunicação escolar. A menção a crianças de 10 a 12 anos vem de uma apresentação separada sobre retenção no Facebook."]};
+ if (!items.some(entry => entry.id === gryffindor.id)) {
+  const position = items.findIndex(entry => entry.date < gryffindor.date);
+  items.splice(position < 0 ? items.length : position, 0, gryffindor);
+ }
+const translated=items.find(x=>x.id==='41ea564250ce81a490becc1955708146'||x.slug==='google-s-latest-search-page-redesign-drops-the-search-button-adds-ai-sidebar-55708146');if(translated){translated.title='Google redesenha a busca, remove o botão de pesquisa e adiciona barra lateral de IA';translated.paragraphs=['O Google está redesenhando a página inicial da Busca no computador para dar mais destaque à inteligência artificial. A mudança remove o botão “Google Search”, mantém “Estou com sorte” e acrescenta atalhos para criar imagens, analisar arquivos e fazer brainstorming com o Gemini. Para quem está conectado à conta, uma barra lateral expansível passa a reunir conversas recentes do Modo IA na página inicial e nos resultados. Segundo Ryan Whitwam, da Ars Technica, o novo visual reduz o destaque da busca tradicional e amplia o espaço dedicado aos recursos de IA.'];}const params=new URLSearchParams(location.search);
  if(document.body.dataset.view==='publication'){
   const item=items.find(x=>x.slug===params.get('id')||x.id===params.get('id'));
   if(!item){hero.innerHTML='<h1>Publicação não encontrada</h1>';main.innerHTML='<p>Esta referência não está disponível.</p><a class="source" href="./">Voltar às referências</a>';return;}
   const page=Math.floor(items.indexOf(item)/10)+1,back='./?pagina='+page+'#conteudo';
   hero.innerHTML='<a class="back" href="'+back+'">Achismos</a><h1>'+esc(item.title)+'</h1>'+meta(item)+tags(item);
   main.innerHTML=player(item)+'<div class="description">'+item.paragraphs.map(p=>'<p>'+esc(p)+'</p>').join('')+'</div>'+(/^https?:\/\//.test(item.source)?'<a class="source" href="'+esc(item.source)+'" target="_blank" rel="noopener noreferrer">Acessar fonte original ↗</a>':'')+'<div class="detail-bottom"><a class="back" href="'+back+'">← Voltar às referências</a></div>';
+  if (item.id === gryffindor.id) {
+   const citation = document.createElement('p');
+   const videoLink = document.createElement('a');
+   videoLink.href = item.video;
+   videoLink.textContent = 'Leon e Nilce — E o prêmio de PIOR EMPRESA DO MUNDO vai para…';
+   citation.append('Vídeo que repercute a reportagem: ', videoLink);
+   main.querySelector('.description').append(citation);
+  }
   document.title=item.title+' — Achismos';
   document.querySelector('meta[name="description"]').content=item.paragraphs.join(' ').slice(0,300);
   document.querySelector('meta[property="og:title"]').content=document.title;
