@@ -16,7 +16,7 @@ function player(item) {
 async function render() {
  const main=document.getElementById('conteudo'),hero=document.getElementById('hero-inner');
  try{
- const response=await fetch('data.json?v=20261126b');
+ const response=await fetch('data.json?v=20261130-instagram');
  if(!response.ok)throw new Error('Dados indisponíveis');
  const items=await response.json();
  const gryffindor = {"id":"427a564250ce81b09ca9d61c034eb768","slug":"projeto-grifinoria-como-a-meta-planejou-atrair-adolescentes-para-o-instagram-034eb768","title":"Projeto Grifinória: como a Meta planejou atrair adolescentes para o Instagram","category":"Notícia","date":"2026-11-18","tags":["Meta","Instagram","Adolescência","Youtube"],"source":"https://www.opb.org/article/2026/11/18/how-meta-used-schools-to-boost-teen-instagram-use/","image":"https://i.ytimg.com/vi/oHl2ptoOW3U/hqdefault.jpg","video":"https://www.youtube.com/watch?v=oHl2ptoOW3U","paragraphs":["Leon e Nilce repercutem a reportagem de Katie McQue (NPR), republicada pela OPB, sobre os planos da Meta para atrair adolescentes ao Instagram por meio de comunidades escolares nos EUA.","Documentos internos obtidos em um processo judicial descrevem o objetivo de aumentar a adesão de adolescentes ao Instagram. Publicamente, a Meta apresentou o programa como uma forma de facilitar denúncias de bullying e melhorar a comunicação escolar. A menção a crianças de 10 a 12 anos vem de uma apresentação separada sobre retenção no Facebook."]};
