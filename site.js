@@ -18,7 +18,7 @@ async function render() {
  try{
  const response=await fetch('data.json?v=20261201-refresh');
  if(!response.ok)throw new Error('Dados indisponíveis');
- const items=await response.json();
+ const items=(await response.json()).filter(item=>!['sem-titulo-96659008','create-on-linkedin-56f7db3f','loja-mirante-15641e17'].includes(item.slug));
  const translatedId='41ea564250ce81a490becc1955708146';
  const translated=items.find(x=>x.id===translatedId);
  if(translated){translated.title='Google redesenha a busca, remove o botão de pesquisa e adiciona barra lateral de IA';translated.paragraphs=['O Google está redesenhando a página inicial da Busca no computador para dar mais destaque à inteligência artificial. A mudança remove o botão “Google Search”, mantém “Estou com sorte” e acrescenta atalhos para criar imagens, analisar arquivos e fazer brainstorming com o Gemini. Para quem está conectado à conta, uma barra lateral expansível passa a reunir conversas recentes do Modo IA na página inicial e nos resultados. Segundo Ryan Whitwam, da Ars Technica, o novo visual reduz o destaque da busca tradicional e amplia o espaço dedicado aos recursos de IA.'];}
