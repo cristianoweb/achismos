@@ -16,7 +16,7 @@ function player(item) {
 async function render() {
  const main=document.getElementById('conteudo'),hero=document.getElementById('hero-inner');
  try{
- const response=await fetch('data.json?v=20261213-0EmRj8hxRPk');
+ const response=await fetch('data.json?v=video-iN7r-w07WP8');
  if(!response.ok)throw new Error('Dados indisponíveis');
  const items=(await response.json()).filter(item=>!['sem-titulo-96659008','create-on-linkedin-56f7db3f','loja-mirante-15641e17'].includes(item.slug));
  const translatedId='41ea564250ce81a490becc1955708146';
